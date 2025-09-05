@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบบันทึกการเยี่ยมบ้าน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'TH SarabunPSK', 'Sarabun', sans-serif;
+            background-color: #f3f4f6;
+            font-size: 16px;
+        }
+        main {
+            background-color: white;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 3rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .fill-in {
+            border: none;
+            border-bottom: 1px dotted #374151;
+            background-color: transparent;
+            padding: 0 2px;
+            font-family: 'TH SarabunPSK', 'Sarabun', sans-serif;
+            font-size: 16px;
+        }
+        .fill-in:focus {
+            outline: none;
+            border-bottom: 1px solid #3b82f6;
+        }
+        .chk-box {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+        label { margin-right: 1rem; }
+        .section-title { font-weight: 700; }
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none; }
+            main { max-width: 100%; margin: 0; padding: 0; box-shadow: none; border: none; }
+            .fill-in { border-bottom: 1px dotted #000 !important; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Control Panel -->
+    <div class="bg-white p-4 text-center shadow-md sticky top-0 z-10 no-print">
+        <button id="saveBtn" type="button" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+            บันทึกข้อมูลออนไลน์
+        </button>
+        <button id="printBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            พิมพ์แบบบันทึก
+        </button>
+        <button id="resetBtn" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+            ล้างฟอร์ม
+        </button>
+        <p id="statusMessage" class="mt-2 text-center h-4"></p>
+    </div>
+
+    <!-- Main Form -->
+    <main>
+        <form id="visitForm" onsubmit="return false;">
+            <div class="text-center mb-6">
+                <h1 class="text-xl font-bold">แบบบันทึกการเยี่ยมบ้านโรงเรียนน้ำขุ่นวิทยา</h1>
+                <h2 class="text-lg font-bold">สังกัดองค์การบริหารส่วนจังหวัดอุบลราชธานี</h2>
+            </div>
+
+            <div class="space-y-4">
+                <p>
+                    ชื่อ – สกุล <input type="text" id="studentName" class="fill-in w-64">
+                    ชื่อเล่น <input type="text" id="studentNickname" class="fill-in w-24">
+                    ชั้น <input type="text" id="studentClass" class="fill-in w-16">
+                    เลขที่ <input type="text" id="studentNumber" class="fill-in w-12">
+                </p>
+                <p>
+                    อายุ <input type="text" id="studentAge" class="fill-in w-12"> ปี
+                    นับถือศาสนา <input type="text" id="religion" class="fill-in w-24">
+                    เชื้อชาติ <input type="text" id="ethnicity" class="fill-in w-24">
+                    สัญชาติ <input type="text" id="nationality" class="fill-in w-24">
+                </p>
+
+                <p><span class="section-title">1. เยี่ยมบ้านนักเรียนวันที่</span> <input type="text" id="visitDay" class="fill-in w-10">
+                    เดือน <input type="text" id="visitMonth" class="fill-in w-24">
+                    พ.ศ. <input type="text" id="visitYear" class="fill-in w-16">
+                    เวลา <input type="text" id="visitTime" class="fill-in w-16"> น.
+                </p>
+
+                <div>
+                    <p><span class="section-title">2. ผู้ให้ข้อมูล</span> <input type="text" id="informantName1" class="fill-in w-64">
+                        เกี่ยวข้องเป็น <input type="text" id="informantRelation1" class="fill-in w-24">
+                        อายุ <input type="text" id="informantAge1" class="fill-in w-12"> ปี
+                    </p>
+                    <p class="ml-16">
+                        <input type="text" id="informantName2" class="fill-in w-64">
+                        เกี่ยวข้องเป็น <input type="text" id="informantRelation2" class="fill-in w-24">
+                        อายุ <input type="text" id="informantAge2" class="fill-in w-12"> ปี
+                    </p>
+                     <p class="ml-16">
+                        <input type="text" id="informantName3" class="fill-in w-64">
+                        เกี่ยวข้องเป็น <input type="text" id="informantRelation3" class="fill-in w-24">
+                        อายุ <input type="text" id="informantAge3" class="fill-in w-12"> ปี
+                    </p>
+                </div>
+                
+                <div>
+                    <p><span class="section-title">3. ที่อยู่ปัจจุบันบ้านเลขที่</span> <input type="text" id="addr_number" class="fill-in w-16">
+                        หมู่ที่ <input type="text" id="addr_moo" class="fill-in w-12">
+                        บ้าน <input type="text" id="addr_baan" class="fill-in w-32">
+                        ถนน <input type="text" id="addr_road" class="fill-in w-32">
+                    </p>
+                    <p>
+                        ตำบล <input type="text" id="addr_tambon" class="fill-in w-32">
+                        อำเภอ <input type="text" id="addr_amphoe" class="fill-in w-32">
+                        จังหวัด <input type="text" id="addr_province" class="fill-in w-32">
+                        โทรศัพท์ <input type="text" id="addr_phone" class="fill-in w-24">
+                    </p>
+                    <div class="flex flex-wrap mt-2">
+                        <span class="font-bold mr-4">สถานะที่อยู่อาศัย</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="residence_own" class="chk-box">ของตนเอง</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="residence_relative" class="chk-box">บ้านญาติ</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="residence_rent" class="chk-box">บ้านพัก/บ้านเช่า</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="residence_other_chk" class="chk-box">อื่น ๆ <input type="text" id="residence_other_text" class="fill-in w-32"></label>
+                    </div>
+                    <div class="flex flex-wrap mt-2">
+                        <span class="font-bold mr-4">สภาพที่อยู่อาศัย</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="condition_clean" class="chk-box">สะอาดมีระเบียบ</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="condition_messy" class="chk-box">ไม่ค่อยสะอาด</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="condition_dirty" class="chk-box">สกปรก</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="condition_poor" class="chk-box">สภาพทรุดโทรม</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="condition_other_chk" class="chk-box">อื่น ๆ <input type="text" id="condition_other_text" class="fill-in w-32"></label>
+                    </div>
+                     <div class="flex flex-wrap mt-2">
+                        <span class="font-bold mr-4">สภาพที่แวดล้อมที่อยู่อาศัย</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="env_safe" class="chk-box">สภาพปลอดภัย</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="env_vice" class="chk-box">ใกล้แหล่งอบายมุข</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="env_crowded" class="chk-box">เขตชุมชนแออัด</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="env_risk" class="chk-box">อยู่ใกล้จุดเสี่ยงภัย (ภัยธรรมชาติ/ภัยทางการเมือง)</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="env_other_chk" class="chk-box">อื่น ๆ <input type="text" id="env_other_text" class="fill-in w-32"></label>
+                    </div>
+                </div>
+
+                <div>
+                    <p><span class="section-title">4. สมาชิกครอบครัวนักเรียนมีทั้งหมด</span> <input type="text" id="family_total" class="fill-in w-12"> คน 
+                        เป็นชาย <input type="text" id="family_male" class="fill-in w-12"> คน 
+                        หญิง <input type="text" id="family_female" class="fill-in w-12"> คน
+                    </p>
+                    <p class="ml-4">มีพี่น้องที่เกิดจากบิดามารดาเดียวกัน <input type="text" id="siblings_same_total" class="fill-in w-12"> คน 
+                        เป็นชาย <input type="text" id="siblings_same_male" class="fill-in w-12"> คน 
+                        หญิง <input type="text" id="siblings_same_female" class="fill-in w-12"> คน
+                    </p>
+                    <p class="ml-4">มีพี่น้องที่เกิดจากต่างบิดา <input type="text" id="siblings_diff_father" class="fill-in w-12"> คน 
+                        มีพี่น้องที่เกิดจากต่างมารดา <input type="text" id="siblings_diff_mother" class="fill-in w-12"> คน
+                    </p>
+                </div>
+
+
+                <p><span class="section-title">5. ความสัมพันธ์ระหว่างครอบครัว</span> 
+                    <label class="inline-flex items-center"><input type="checkbox" id="relation_good" class="chk-box">รักใคร่กันดี</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="relation_conflict_sometimes" class="chk-box">ขัดแย้งทะเลาะกันบางครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="relation_conflict_often" class="chk-box">ขัดแย้งทะเลาะกันบ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="relation_harm_sometimes" class="chk-box">ขัดแย้งและทำร้ายร่างกายบางครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="relation_harm_often" class="chk-box">ขัดแย้งและทำร้ายร่างกายบ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="relation_other_chk" class="chk-box">อื่น ๆ <input type="text" id="relation_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">6. ปัจจุบันบิดามารดานักเรียน</span> 
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_together" class="chk-box">อยู่ด้วยกัน</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_separated" class="chk-box">แยกกันอยู่</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_divorced" class="chk-box">หย่าร้าง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_father_deceased" class="chk-box">บิดาเสียชีวิต</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_mother_deceased" class="chk-box">มารดาเสียชีวิต</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_both_deceased" class="chk-box">บิดามารดาเสียชีวิต</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_father_remarried" class="chk-box">บิดาสมรสใหม่</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_mother_remarried" class="chk-box">มารดาสมรสใหม่</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parents_other_chk" class="chk-box">อื่น ๆ <input type="text" id="parents_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">7. นักเรียนอาศัยอยู่</span> 
+                    <label class="inline-flex items-center"><input type="checkbox" id="living_alone" class="chk-box">ตามลำพัง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="living_with_parents" class="chk-box">กับบิดามารดา</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="living_with_father" class="chk-box">กับบิดา</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="living_with_mother" class="chk-box">กับมารดา</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="living_with_relative_chk" class="chk-box">กับญาติ เกี่ยวข้องเป็น <input type="text" id="living_with_relative_text" class="fill-in w-32"></label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="living_other_chk" class="chk-box">อื่น ๆ <input type="text" id="living_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">8. นักเรียนได้รับการอบรมเลี้ยงดูแบบ</span> 
+                    <label class="inline-flex items-center"><input type="checkbox" id="upbringing_easy" class="chk-box">ตามใจ</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="upbringing_reason" class="chk-box">ใช้เหตุผล</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="upbringing_neglect" class="chk-box">ปล่อยปละละเลย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="upbringing_strict" class="chk-box">เข้มงวดกวดขัน</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="upbringing_other_chk" class="chk-box">อื่น ๆ <input type="text" id="upbringing_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">9. อาชีพของผู้ปกครอง</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="job_farmer" class="chk-box">เกษตรกร</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="job_merchant" class="chk-box">ค้าขาย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="job_official" class="chk-box">รับราชการ</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="job_employee" class="chk-box">รับจ้าง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="job_business" class="chk-box">ธุรกิจส่วนตัว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="job_other_chk" class="chk-box">อื่น ๆ <input type="text" id="job_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">10. รายได้ของครอบครัวต่อปี</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="income_low" class="chk-box">ต่ำกว่า 40,000 บาท</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="income_mid" class="chk-box">40,000 – 100,000 บาท</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="income_high" class="chk-box">มากกว่า 100,000 บาท</label>
+                </p>
+
+                <p><span class="section-title">11. รายได้กับรายจ่ายของครอบครัว</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="finance_enough" class="chk-box">เพียงพอ</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="finance_sometimes_not_enough" class="chk-box">ไม่เพียงพอในบางครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="finance_poor" class="chk-box">ขัดสน</label>
+                </p>
+                
+                <div>
+                    <p><span class="section-title">12. บุคคลในครอบครัวมีการใช้สารเสพติด</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drugs_no" class="chk-box">ไม่มี</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drugs_yes_chk" class="chk-box">มี</label>
+                        เกี่ยวข้องเป็น <input type="text" id="drugs_relation" class="fill-in w-32"> กับนักเรียน
+                    </p>
+                    <p class="ml-4">ถ้ามีสารเสพติดที่ใช้คือ
+                        <label class="inline-flex items-center"><input type="checkbox" id="drug_type_cigarette" class="chk-box">บุหรี่</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drug_type_alcohol" class="chk-box">สุรา</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drug_type_yaba" class="chk-box">ยาบ้า</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drug_type_cannabis" class="chk-box">กัญชา</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drug_type_opium" class="chk-box">ฝิ่น</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="drug_type_other_chk" class="chk-box">อื่น ๆ ระบุ <input type="text" id="drug_type_other_text" class="fill-in w-24"></label>
+                    </p>
+                </div>
+
+                <p><span class="section-title">13. หน้าที่รับผิดชอบที่บ้าน</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="chores_none" class="chk-box">ไม่มี</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="chores_sometimes_chk" class="chk-box">ทำครั้งคราวคือ <input type="text" id="chores_sometimes_text" class="fill-in w-32"></label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="chores_regular_chk" class="chk-box">มี หน้าที่ประจำคือ <input type="text" id="chores_regular_text" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">14. นักเรียนมีงานพิเศษทำ</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parttime_no" class="chk-box">ไม่มี</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parttime_yes_chk" class="chk-box">มี</label> ระบุ <input type="text" id="parttime_job" class="fill-in w-40"> รายได้ <input type="text" id="parttime_income" class="fill-in w-24"> บาท
+                </p>
+
+                <div>
+                    <p><span class="section-title">15. การเดินทางมาโรงเรียน</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_self" class="chk-box">มาโรงเรียนด้วยตนเอง</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_parents" class="chk-box">ผู้ปกครองมาส่ง</label>
+                    </p>
+                    <p class="ml-4">การเดินทางโดย
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_walk" class="chk-box">การเดินเท้า</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_bicycle" class="chk-box">รถจักรยาน</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_motorcycle_chk" class="chk-box">รถจักรยานยนต์ ทะเบียน <input type="text" id="commute_motorcycle_plate" class="fill-in w-24"></label>
+                    </p>
+                    <p class="ml-4">
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_car_chk" class="chk-box">รถยนต์ส่วนตัว ทะเบียน <input type="text" id="commute_car_plate" class="fill-in w-24"></label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_bus" class="chk-box">รถประจำทาง/รถรับส่ง</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="commute_other_chk" class="chk-box">อื่น ๆ <input type="text" id="commute_other_text" class="fill-in w-32"></label>
+                    </p>
+                </div>
+                
+                <p><span class="section-title">16. นักเรียนได้รับเงินมาโรงเรียน</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="allowance_none" class="chk-box">ไม่ได้เลย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="allowance_sometimes_chk" class="chk-box">ได้เป็นบางวัน วันละ <input type="text" id="allowance_sometimes_amount" class="fill-in w-16"> บาท</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="allowance_everyday_chk" class="chk-box">ได้ทุกวัน วันละ <input type="text" id="allowance_everyday_amount" class="fill-in w-16"> บาท</label>
+                </p>
+
+                <p><span class="section-title">17. นักเรียนเข้านอนเวลา</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleep_before_10" class="chk-box">ก่อน 22.00 น.</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleep_10_to_12" class="chk-box">22.00 – 24.00 น.</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleep_after_12" class="chk-box">หลัง 24.00 น.</label>
+                </p>
+
+                <p><span class="section-title">18. นักเรียนตื่นนอนเวลา</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="wake_before_5" class="chk-box">ก่อน 05.00 น.</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="wake_5_to_6" class="chk-box">05.00 – 06.00 น.</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="wake_after_6" class="chk-box">หลัง 06.00 น.</label>
+                </p>
+
+                <p><span class="section-title">19. นักเรียนนอนค้างคืนบ้านเพื่อน/คนอื่น</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleepover_never" class="chk-box">ไม่เคย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleepover_sometimes" class="chk-box">ครั้งคราว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleepover_often" class="chk-box">บ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="sleepover_regularly" class="chk-box">ประจำ</label>
+                </p>
+
+                <p><span class="section-title">20. นักเรียนเที่ยวกลางคืน</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="nightlife_never" class="chk-box">ไม่เคย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="nightlife_sometimes" class="chk-box">ครั้งคราว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="nightlife_often" class="chk-box">บ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="nightlife_regularly" class="chk-box">ประจำ</label>
+                </p>
+
+                <p><span class="section-title">21. นักเรียนดูโทรทัศน์</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="tv_never" class="chk-box">ไม่เคย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="tv_sometimes" class="chk-box">ครั้งคราว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="tv_often" class="chk-box">บ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="tv_regularly" class="chk-box">ประจำ</label>
+                </p>
+
+                <p><span class="section-title">22. นักเรียนเล่นเกม</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="game_never" class="chk-box">ไม่เคย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="game_sometimes" class="chk-box">ครั้งคราว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="game_often" class="chk-box">บ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="game_regularly" class="chk-box">ประจำ</label>
+                </p>
+
+                <div>
+                    <p><span class="section-title">23. นักเรียนมีโทรศัพท์มือถือ</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="phone_no" class="chk-box">ไม่มี</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="phone_yes_chk" class="chk-box">มีเบอร์ <input type="text" id="phone_number" class="fill-in w-48"></label>
+                    </p>
+                    <p class="ml-4">การใช้โทรศัพท์มือถือ (กรณีมีโทรศัพท์มือถือ)
+                        <label class="inline-flex items-center"><input type="checkbox" id="phone_use_sometimes" class="chk-box">ครั้งคราว</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="phone_use_often" class="chk-box">บ่อยครั้ง</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="phone_use_regularly" class="chk-box">ประจำ</label>
+                    </p>
+                </div>
+
+                <p><span class="section-title">24. นักเรียนเข้ากับเพื่อนได้</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="social_easy" class="chk-box">ง่าย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="social_medium" class="chk-box">ค่อนข้างง่าย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="social_hard" class="chk-box">ยาก</label>
+                </p>
+
+                <p><span class="section-title">25. เมื่ออยู่ในกลุ่มเพื่อนนักเรียนมักจะเป็น</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="role_leader" class="chk-box">ผู้นำ</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="role_follower" class="chk-box">ผู้ตาม</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="role_both" class="chk-box">ผู้นำบางโอกาสผู้ตามบางโอกาส</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="role_other_chk" class="chk-box">อื่น ๆ <input type="text" id="role_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <div>
+                    <p><span class="section-title">26. นักเรียนรู้สึกว่าโลกนี้</span>
+                        <label class="inline-flex items-center"><input type="checkbox" id="world_view_good" class="chk-box">น่าอยู่</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="world_view_bad" class="chk-box">ไม่น่าอยู่</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="world_view_neutral" class="chk-box">เฉย ๆ (ไม่แสดงความคิดเห็น)</label>
+                    </p>
+                    <p class="ml-4">นักเรียนรู้สึกว่าตนเอง
+                        <label class="inline-flex items-center"><input type="checkbox" id="self_view_good" class="chk-box">มีค่า</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="self_view_bad" class="chk-box">ไม่มีค่า</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="self_view_neutral" class="chk-box">เฉย ๆ (ไม่แสดงความคิดเห็น)</label>
+                    </p>
+                </div>
+
+                <p><span class="section-title">27. ความต้องการของผู้ปกครองเมื่อเรียนจบชั้นสูงสุดของโรงเรียน</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parent_wish_study_chk" class="chk-box">ศึกษาต่อ ระดับ <input type="text" id="parent_wish_study_level" class="fill-in w-32"></label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="parent_wish_work_chk" class="chk-box">ประกอบอาชีพ <input type="text" id="parent_wish_work_career" class="fill-in w-32"></label>
+                </p>
+
+                <p><span class="section-title">28. เมื่อนักเรียนจบการศึกษาต้องการประกอบอาชีพ</span>
+                    1) <input type="text" id="student_wish_career1" class="fill-in w-64">
+                    2) <input type="text" id="student_wish_career2" class="fill-in w-64">
+                </p>
+
+                <p><span class="section-title">29. นักเรียนทำการบ้าน / อ่านหนังสือ</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="homework_never" class="chk-box">ไม่เคย</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="homework_sometimes" class="chk-box">ครั้งคราว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="homework_often" class="chk-box">บ่อยครั้ง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="homework_regularly" class="chk-box">ประจำ</label>
+                 </p>
+                
+                <div>
+                    <p><span class="section-title">30. การเรียนของนักเรียนในปัจจุบัน</span> (ตอบได้มากกว่า 1 ข้อ)</p>
+                    <div class="flex flex-wrap ml-4">
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="study_no_problem" class="chk-box">ไม่มีปัญหา</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="study_dont_understand" class="chk-box">เรียนไม่เข้าใจ</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="study_bored" class="chk-box">เบื่อเรียนบางวิชา</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="study_want_quit" class="chk-box">อยากเลิกเรียน</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="study_slow" class="chk-box">เรียนไม่ทันเพื่อน</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="study_need_friend" class="chk-box">ต้องการให้เพื่อนช่วย</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="study_need_teacher" class="chk-box">ต้องการครูที่เข้าใจและเป็นที่ปรึกษาได้</label>
+                    </div>
+                    <p class="mt-2">สาเหตุของปัญหาทางการเรียน คือ <input type="text" id="study_problem_reason" class="fill-in w-full"></p>
+                </div>
+
+                <p><span class="section-title">31. เมื่อมีปัญหาเกิดขึ้นนักเรียนมักจะ</span>
+                    <label class="inline-flex items-center"><input type="checkbox" id="handle_problem_alone" class="chk-box">เก็บไว้คนเดียว</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="handle_problem_self" class="chk-box">แก้ปัญหาด้วยตนเอง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="handle_problem_friend" class="chk-box">ปรึกษาเพื่อน</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="handle_problem_teacher" class="chk-box">ปรึกษาครู</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="handle_problem_parent" class="chk-box">ปรึกษาผู้ปกครอง</label>
+                    <label class="inline-flex items-center"><input type="checkbox" id="handle_problem_other_chk" class="chk-box">อื่น ๆ <input type="text" id="handle_problem_other_text" class="fill-in w-32"></label>
+                </p>
+
+                <div>
+                    <p><span class="section-title">32. ปัญหาที่นักเรียนกำลังประสบอยู่ในขณะนี้</span> (ตอบได้มากกว่า 1 ข้อ)</p>
+                    <div class="flex flex-wrap ml-4">
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_family" class="chk-box">ครอบครัว</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_friends" class="chk-box">การคบเพื่อน</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_finance" class="chk-box">เศรษฐกิจ/ทุนการศึกษา</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_social" class="chk-box">การวางตัวในสังคม</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_health" class="chk-box">สุขภาพ</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_career" class="chk-box">การเลือกอาชีพ</label>
+                        <label class="inline-flex items-center w-1/3"><input type="checkbox" id="problem_education" class="chk-box">การเลือกศึกษาต่อ</label>
+                        <label class="inline-flex items-center w-2/3"><input type="checkbox" id="problem_teacher_relation" class="chk-box">การปรับตัวเข้ากับครูในโรงเรียน</label>
+                        <label class="inline-flex items-center"><input type="checkbox" id="problem_other_chk" class="chk-box">อื่น ๆ <input type="text" id="problem_other_text" class="fill-in w-48"></label>
+                    </div>
+                </div>
+
+                 <div>
+                    <h3 class="font-bold mt-4">33. คุณลักษณะ / พฤติกรรมของนักเรียนเมื่ออยู่ที่บ้าน</h3>
+                    <table class="w-full text-left border-collapse border border-slate-400">
+                        <thead class="bg-gray-100">
+                           <tr>
+                               <th class="p-2 border border-slate-300">รายการ</th>
+                               <th class="p-2 text-center border border-slate-300 w-24">ไม่เคย</th>
+                               <th class="p-2 text-center border border-slate-300 w-24">เป็นครั้งคราว</th>
+                               <th class="p-2 text-center border border-slate-300 w-24">บ่อยครั้ง</th>
+                               <th class="p-2 text-center border border-slate-300 w-24">ประจำ</th>
+                           </tr>
+                        </thead>
+                        <tbody id="behaviorTable">
+                           <!-- JS will generate rows here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3 class="font-bold mt-4">34. ข้อเสนอแนะ / ข้อคิดเห็นของผู้ปกครอง</h3>
+                    <textarea id="parentFeedback" class="w-full h-24 border border-gray-400 rounded-md p-2 mt-1"></textarea>
+                </div>
+                
+                 <!-- Signature Section -->
+                <section class="pt-16">
+                    <div class="grid grid-cols-2 gap-y-12 gap-x-8 text-center">
+                         <div>
+                            <p>ลงชื่อ ................................</p>
+                            <p>(<input type="text" id="signature_student" class="fill-in w-48 text-center">)</p>
+                            <p>นักเรียน</p>
+                        </div>
+                        <div>
+                            <p>ลงชื่อ ................................</p>
+                            <p>(<input type="text" id="signature_informant" class="fill-in w-48 text-center">)</p>
+                             <p>ผู้ให้ข้อมูล</p>
+                        </div>
+                        <div>
+                            <p>ลงชื่อ ................................</p>
+                            <p>(<input type="text" id="signature_visitor" class="fill-in w-48 text-center">)</p>
+                             <p>ผู้เยี่ยมบ้าน</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </form>
+    </main>
+
+    <!-- Firebase SDK and custom script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyAGlAlMxCUIH3ZAzTv9hywbgfqK6UrAEm4",
+          authDomain: "homevisitform-project.firebaseapp.com",
+          projectId: "homevisitform-project",
+          storageBucket: "homevisitform-project.appspot.com",
+          messagingSenderId: "926193328122",
+          appId: "1:926193328122:web:6d47cc48911afe664c4e43",
+          measurementId: "G-NZ1SRJWZLZ"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            console.log("Firebase initialized successfully!");
+
+            const form = document.getElementById('visitForm');
+            const saveBtn = document.getElementById('saveBtn');
+            const printBtn = document.getElementById('printBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const statusMessage = document.getElementById('statusMessage');
+
+            const behaviorItems = [
+                'ความรับผิดชอบต่อหน้าที่ที่ได้รับมอบหมาย', 'ความขยันหมั่นเพียร', 'ความอดทน',
+                'ความมีระเบียบวินัย', 'ความซื่อสัตย์', 'ความกตัญญูกตเวที', 'ความมีน้ำใจ/เอื้ออาทร/มีจิตอาสา',
+                'การตรงต่อเวลา', 'ความประหยัดอดออม', 'การใฝ่หาความรู้', 'การใช้เวลาว่างให้เกิดประโยชน์'
+            ];
+
+            function generateBehaviorTable() {
+                const tableBody = document.getElementById('behaviorTable');
+                if (!tableBody) return;
+                tableBody.innerHTML = ''; 
+                behaviorItems.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    const name = `behavior_${index}`;
+                    row.dataset.item = item;
+                    row.innerHTML = `
+                        <td class="p-2 border border-slate-300">${item}</td>
+                        <td class="p-2 text-center border border-slate-300"><input type="radio" name="${name}" value="never"></td>
+                        <td class="p-2 text-center border border-slate-300"><input type="radio" name="${name}" value="sometimes"></td>
+                        <td class="p-2 text-center border border-slate-300"><input type="radio" name="${name}" value="often"></td>
+                        <td class="p-2 text-center border border-slate-300"><input type="radio" name="${name}" value="regularly"></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            const getFormData = () => {
+                const data = {};
+                const inputs = form.querySelectorAll('input[type="text"], textarea');
+                inputs.forEach(input => {
+                    if(input.id) data[input.id] = input.value;
+                });
+
+                const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(chk => {
+                    if(chk.id) data[chk.id] = chk.checked;
+                });
+
+                const behaviorTable = document.getElementById('behaviorTable');
+                if (behaviorTable) {
+                    const behaviorData = {};
+                    const rows = behaviorTable.querySelectorAll('tr');
+                    rows.forEach((row) => {
+                        const radio = row.querySelector('input[type="radio"]:checked');
+                        if (radio) {
+                           behaviorData[row.dataset.item] = radio.value;
+                        }
+                    });
+                    data.behaviorRatings = behaviorData;
+                }
+                return data;
+            };
+
+            saveBtn.addEventListener('click', async () => {
+                const studentNameInput = document.getElementById('studentName');
+                if (!studentNameInput || studentNameInput.value.trim() === '') {
+                    statusMessage.textContent = 'กรุณากรอก "ชื่อ-สกุล" ของนักเรียนก่อนบันทึก';
+                    statusMessage.className = 'text-center text-red-600 font-bold';
+                    studentNameInput.focus();
+                    return;
+                }
+
+                statusMessage.textContent = 'กำลังบันทึกข้อมูล...';
+                statusMessage.className = 'text-center text-blue-600';
+                saveBtn.disabled = true;
+
+                const formData = getFormData();
+                formData.submittedAt = serverTimestamp();
+
+                try {
+                    const docRef = await addDoc(collection(db, "studentSubmissions"), formData);
+                    statusMessage.textContent = `บันทึกข้อมูลของ ${studentNameInput.value} สำเร็จ!`;
+                    statusMessage.className = 'text-center text-green-600 font-bold';
+                    setTimeout(() => { 
+                        form.reset();
+                        statusMessage.textContent = ''; 
+                    }, 4000);
+                } catch (e) {
+                    console.error("Error adding document: ", e);
+                    statusMessage.textContent = 'เกิดข้อผิดพลาดในการบันทึกข้อมูล!';
+                    statusMessage.className = 'text-center text-red-600 font-bold';
+                } finally {
+                    saveBtn.disabled = false;
+                }
+            });
+
+            printBtn.addEventListener('click', () => { window.print(); });
+
+            resetBtn.addEventListener('click', () => {
+                if (confirm('คุณต้องการล้างข้อมูลในฟอร์มทั้งหมดใช่หรือไม่?')) {
+                    form.reset();
+                    statusMessage.textContent = '';
+                }
+            });
+            
+            generateBehaviorTable();
+
+        } catch (error) {
+            console.error("Firebase initialization failed:", error);
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = 'การเชื่อมต่อ Firebase ผิดพลาด!';
+            statusMessage.className = 'text-center text-red-600 font-bold';
+        }
+    </script>
+</body>
+</html>
+
